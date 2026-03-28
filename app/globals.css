@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 45% 98%;
+  --foreground: 162 28% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 162 28% 16%;
+  --primary: 160 45% 44%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 44 88% 95%;
+  --secondary-foreground: 164 35% 20%;
+  --accent: 197 72% 92%;
+  --accent-foreground: 170 35% 18%;
+  --muted: 154 25% 94%;
+  --muted-foreground: 161 14% 38%;
+  --border: 151 25% 85%;
+  --input: 151 25% 85%;
+  --ring: 160 45% 44%;
+  --font-sans: "Noto Sans SC";
+  --font-display: "Noto Serif SC";
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(183, 229, 212, 0.65), transparent 28%),
+    radial-gradient(circle at top right, rgba(201, 231, 248, 0.75), transparent 24%),
+    linear-gradient(180deg, #f8fcfa 0%, #fefcf7 100%);
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.glass-panel {
+  @apply border border-white/60 bg-white/75 backdrop-blur-xl;
+}
+
+.campus-gradient {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 221, 165, 0.7), transparent 22%),
+    radial-gradient(circle at 80% 10%, rgba(162, 222, 208, 0.8), transparent 24%),
+    linear-gradient(135deg, rgba(248, 252, 250, 0.96), rgba(240, 249, 244, 0.96));
+}
+
+.bg-grid {
+  background-size: 22px 22px;
+}
