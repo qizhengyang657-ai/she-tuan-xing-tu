@@ -19,8 +19,8 @@ import {
   timeOptions
 } from "@/lib/questions";
 import { generateRecommendations } from "@/lib/recommendation";
-import { QuestionnaireAnswers } from "@/lib/types";
 import { setStorageItem, storageKeys } from "@/lib/storage";
+import { QuestionnaireAnswers } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const questions = [
@@ -74,8 +74,8 @@ export default function QuestionnairePage() {
     <div className="pb-16">
       <PageHero
         badge="新生画像测评"
-        title="用一份轻量问卷，帮你从“盲选”走向“更适合”"
-        description="全部采用预设选项，不需要自由填空。设计目标是降低开始门槛，同时为推荐页提供足够可解释的用户画像信息。"
+        title="先认识自己，再看更适合加入的社团"
+        description="全部采用预设选项，不需要自由填写。做完后会直接生成你的个性化推荐结果。"
         aside={
           <Card className="rounded-[28px] bg-white/80 p-5">
             <div className="text-sm text-muted-foreground">当前进度</div>
@@ -84,7 +84,7 @@ export default function QuestionnairePage() {
               <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} />
             </div>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              完成 {completedCount} / {questions.length} 题。问卷会影响推荐排序和推荐理由解释。
+              已完成 {completedCount} / {questions.length} 题
             </p>
           </Card>
         }
@@ -99,7 +99,7 @@ export default function QuestionnairePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
             >
-              <Card className="rounded-[30px] p-6">
+              <Card className="rounded-[30px] border-white/80 bg-white/85 p-6">
                 <div className="mb-4 flex items-center justify-between gap-4">
                   <div>
                     <div className="text-sm text-primary">问题 {index + 1}</div>
@@ -148,26 +148,23 @@ export default function QuestionnairePage() {
         </div>
 
         <div className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          <Card className="rounded-[30px] p-5">
-            <div className="text-lg font-semibold">为什么这样设计问卷？</div>
+          <Card className="rounded-[30px] border-white/80 bg-white/85 p-5">
+            <div className="text-lg font-semibold">填写建议</div>
             <div className="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
-              <p>用预设选项替代自由填写，降低新生的理解成本和作答成本。</p>
-              <p>问题围绕“兴趣、目标、时间、门槛偏好”展开，能直接转成推荐排序和解释话术。</p>
-              <p>这些维度也是后续报名体验和活跃度管理的关键输入。</p>
+              <p>先按你真正想投入的方向来选，不用为了“看起来厉害”勉强自己。</p>
+              <p>时间投入和加入门槛会直接影响推荐排序，越真实越有参考价值。</p>
+              <p>如果只是想快速浏览，也可以先用默认答案走一遍完整流程。</p>
             </div>
           </Card>
 
-          <Card className="rounded-[30px] p-5">
-            <div className="text-lg font-semibold">快速体验</div>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              页面已预置一组校园感较强的示例答案，便于面试现场直接提交查看推荐效果。
-            </p>
+          <Card className="rounded-[30px] border-white/80 bg-white/85 p-5">
+            <div className="text-lg font-semibold">立即查看结果</div>
             <div className="mt-4 flex flex-col gap-3">
               <Button onClick={handleSubmit}>
                 生成我的推荐结果
                 <ChevronRight className="ml-2 h-4 w-4" />
               </Button>
-              <Button variant="outline" onClick={() => setAnswers(defaultAnswers)}>
+              <Button variant="outline" className="bg-white" onClick={() => setAnswers(defaultAnswers)}>
                 <RotateCcw className="mr-2 h-4 w-4" />
                 恢复默认示例
               </Button>

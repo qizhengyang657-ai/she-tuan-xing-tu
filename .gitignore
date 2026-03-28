@@ -4,4 +4,5 @@ node_modules
 .tmp
 .vercel
 out
+next-oss-build
 *.log

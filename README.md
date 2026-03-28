@@ -1,108 +1,146 @@
 # 社团星图
 
-面向高校新生的社团招新智能匹配平台 Demo，适合 AI 产品经理面试展示。
+面向高校新生的社团招新智能匹配平台 Demo，适合 AI 产品经理面试展示、作品集演示和校园产品方案汇报。
 
-## 项目亮点
+## 项目简介
 
-- 新生主链路完整：首页 -> 问卷测评 -> 智能推荐 -> 社团详情 -> 一键报名 -> 进度追踪
-- 推荐逻辑可解释：使用前端规则引擎按兴趣、目标、时间、门槛偏好、专业、性格 6 个维度进行加权匹配
-- 信息结构完整：补充社团端简化后台、校方端数据看板，方便展示产品闭环
-- 本地可演示：基于 mock data + localStorage，无需真实后端
+社团星图聚焦“新生报名体验”这条主链路，把社团信息获取、问卷驱动推荐、可解释推荐理由、一键报名、进度追踪和互助问答整合到同一个产品中；同时补充社团管理者工作台，让作品更像真实可上线产品。
 
-## 技术栈
+## 本地运行
 
-- Next.js 14（App Router）
-- React 18
-- TypeScript
-- Tailwind CSS
-- shadcn/ui 风格组件
-- Framer Motion
-
-## 快速开始
-
-要求：
+环境要求：
 
 - Node.js 18.18+ 或 20+
 - npm 9+
 
-安装依赖并启动：
+安装依赖：
 
 ```bash
 npm install
+```
+
+本地启动：
+
+```bash
 npm run dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000)。
+本地构建：
 
-## 最简部署步骤
+```bash
+npm run build
+```
 
-1. 在本机进入项目目录后运行 `npm install`
-2. 运行 `npm run build` 确认构建通过
-3. 把项目推到你的 GitHub 仓库
-4. 在 Vercel 导入该仓库并点击 `Deploy`
-5. 等待构建完成后复制生成的公开链接
+## 静态导出说明
 
-需要你手动完成的步骤：
+本项目已经适配 Next.js 静态导出，适合部署到阿里云 OSS 静态网站托管。
 
-- 第 3 步：把项目推到你自己的 GitHub
-- 第 4 步：在你自己的 Vercel 账号里导入并部署
+执行构建：
+
+```bash
+npm run build
+```
+
+构建完成后会生成：
+
+- Next 静态构建目录：`next-oss-build`
+
+阿里云 OSS 需要上传的目录是：
+
+```text
+next-oss-build
+```
+
+`next-oss-build` 目录内会包含：
+
+- `index.html`：首页
+- `404.html`：错误页
+- 各路由对应的静态目录与 `index.html`
+- `_next`：静态资源目录
+
+## 阿里云 OSS 部署
+
+### 1. 创建 Bucket
+
+1. 登录阿里云 OSS 控制台
+2. 创建一个新的 Bucket
+3. 地域建议选择离主要面试官访问地更近的中国大陆地域
+4. 读写权限建议先设置为“公共读”
+
+### 2. 开启静态网站托管
+
+在 Bucket 设置里开启“静态页面”或“静态网站托管”，并设置：
+
+- Index 文档：`index.html`
+- Error 文档：`404.html`
+
+### 3. 上传静态产物
+
+把本项目构建后生成的 `out` 目录里的全部文件上传到 OSS Bucket 根目录。
+
+不要上传整个 `out` 文件夹本身，而是上传 `out` 里面的内容。
+
+### 4. 访问 OSS 分配的静态网站地址
+
+开启静态网站托管后，阿里云会给出一个默认访问地址。这个地址可以用于初步验收。
+
+### 5. 绑定自定义域名
+
+正式给国内面试官演示时，建议绑定你自己的域名，例如：
+
+- `demo.xxx.com`
+- `club.xxx.cn`
+
+然后在 OSS 中完成域名绑定，并在 DNS 服务商处配置 CNAME。
+
+## 中国大陆部署注意事项
+
+- 如果使用中国大陆自定义域名对外正式访问，一般需要完成备案
+- 如果只是临时用 OSS 默认访问地址做内部演示，通常不需要你单独处理备案
+- 面向国内访问时，建议优先选择中国大陆地域的 OSS Bucket，而不是海外静态托管方案
+
+## 演示建议
+
+建议按下面顺序进行 2-3 分钟展示：
+
+1. 首页：先讲产品定位、价值主张和核心能力
+2. 登录页：展示产品完整性、角色结构和低阻力体验
+3. 学生链路：问卷 -> 推荐结果 -> 社团详情 -> 报名
+4. 报名进度页：强调信息透明化
+5. 社团管理者后台：展示招新管理闭环
+6. 切换身份与退出登录：体现产品完整度和演示顺滑性
+
+## 最适合面试重点展示的页面
+
+- 首页：产品价值表达最集中
+- 登录页：最能体现产品完整性和角色设计
+- 推荐结果页：最能体现 AI 产品思维与可解释推荐
+- 报名进度页：最能体现解决真实痛点的能力
+- 社团管理者后台：最能体现业务闭环和管理视角
 
 ## 项目结构
 
 ```text
 she-tuan-xing-tu/
 ├─ app/
-│  ├─ page.tsx                     # 首页 Landing Page
-│  ├─ (student)/
-│  │  ├─ questionnaire/page.tsx    # 新生问卷
-│  │  ├─ recommendations/page.tsx  # 推荐结果
-│  │  ├─ clubs/page.tsx            # 社团列表
-│  │  ├─ clubs/[slug]/page.tsx     # 社团详情
-│  │  ├─ apply/page.tsx            # 报名页
-│  │  ├─ progress/page.tsx         # 报名进度
-│  │  └─ community/page.tsx        # 留言问答
-│  ├─ org-demo/page.tsx            # 社团端简化后台
-│  └─ admin-demo/page.tsx          # 校方端简化后台
+│  ├─ page.tsx
+│  ├─ login/page.tsx
+│  ├─ manager/page.tsx
+│  └─ (student)/
+│     ├─ questionnaire/page.tsx
+│     ├─ recommendations/page.tsx
+│     ├─ clubs/page.tsx
+│     ├─ clubs/[slug]/page.tsx
+│     ├─ apply/page.tsx
+│     ├─ progress/page.tsx
+│     └─ community/page.tsx
 ├─ components/
-│  ├─ app-shell.tsx
-│  ├─ club-card.tsx
-│  ├─ page-hero.tsx
-│  ├─ section-title.tsx
-│  └─ ui/
 ├─ lib/
-│  ├─ data.ts                      # mock 数据
-│  ├─ questions.ts                 # 问卷选项
-│  ├─ recommendation.ts            # 推荐规则引擎
-│  ├─ storage.ts                   # localStorage 封装
+│  ├─ data.ts
+│  ├─ questions.ts
+│  ├─ recommendation.ts
+│  ├─ storage.ts
 │  └─ types.ts
+├─ next.config.mjs
 └─ README.md
 ```
-
-## 推荐逻辑说明
-
-推荐页使用规则引擎而非黑盒模型，便于在面试中解释产品设计：
-
-- 兴趣方向：28%
-- 想获得什么：22%
-- 每周可投入时间：16%
-- 是否接受面试/培训：12%
-- 专业背景：8%
-- 性格偏好：14%
-
-实现方式：
-
-- 多选项使用交集比例计算匹配分
-- 单选项判断是否命中目标社团的适配范围
-- 最终对 12 个社团排序，取 Top 5 展示
-- 每个推荐结果同时返回自然语言推荐理由与维度拆分
-
-## 当前环境说明
-
-当前 Codex 环境里我已经完成依赖安装并通过了 `next build`。但因为这里没有可直接复用的 Vercel 登录态或令牌，CLI 在发布阶段会停在交互式登录，所以我无法代替你生成最终公开链接。
-
-## 适合面试展示的原因
-
-- 首页第一屏即说明产品价值、目标用户和核心能力
-- 推荐页能展示 AI 产品经理最关键的“推荐逻辑 + 可解释性”
-- 报名与进度页直接对应真实痛点，体现从洞察到方案落地的完整产品思考
-- 社团端与校方端补全了业务闭环，让作品不只是“好看的学生端页面”

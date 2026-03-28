@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:oss": "next build",
     "start": "next start",
     "lint": "next lint"
   },

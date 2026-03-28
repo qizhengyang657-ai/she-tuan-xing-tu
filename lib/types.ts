@@ -46,6 +46,15 @@ export type PersonalityTag =
 
 export type ClubCategory = "学术" | "科技" | "文体" | "志愿" | "兴趣" | "媒体";
 
+export type UserRole = "student" | "manager";
+
+export interface AuthUser {
+  name: string;
+  studentId: string;
+  role: UserRole;
+  mode: "login" | "guest";
+}
+
 export interface Club {
   id: string;
   slug: string;
@@ -124,4 +133,23 @@ export interface CommunityPost {
     role: "新生" | "学长学姐" | "社团负责人";
     content: string;
   }[];
+}
+
+export interface ManagerClub {
+  id: string;
+  clubId: string;
+  managerTitle: string;
+}
+
+export interface ManagerApplicant {
+  id: string;
+  clubId: string;
+  name: string;
+  studentId: string;
+  major: MajorType;
+  interests: InterestTag[];
+  submittedAt: string;
+  status: "待审核" | "待面试" | "已录取" | "未录取";
+  note: string;
+  profileSummary: string;
 }

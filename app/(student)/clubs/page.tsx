@@ -23,13 +23,10 @@ export default function ClubsPage() {
     () =>
       clubs.filter((club) => {
         const matchesSearch =
-          club.name.includes(search) ||
-          club.tags.some((tag) => tag.includes(search)) ||
-          club.intro.includes(search);
+          club.name.includes(search) || club.tags.some((tag) => tag.includes(search)) || club.intro.includes(search);
         const matchesCategory = category === "全部" || club.category === category;
         const matchesInterview =
-          interview === "全部" ||
-          (interview === "需面试" ? club.requiresInterview : !club.requiresInterview);
+          interview === "全部" || (interview === "需面试" ? club.requiresInterview : !club.requiresInterview);
         const matchesTime = time === "全部" || club.weeklyCommitment === time;
         return matchesSearch && matchesCategory && matchesInterview && matchesTime;
       }),
@@ -40,17 +37,19 @@ export default function ClubsPage() {
     <div className="pb-16">
       <PageHero
         badge="社团一站式浏览"
-        title="看清每个社团的定位、门槛和投入节奏，才更容易做出报名决定"
-        description="列表页重点体现产品的信息组织能力。通过分类、搜索和筛选，帮助新生快速缩小选择范围，避免在海量海报和群聊里迷路。"
+        title="看清每个社团的定位、门槛和投入节奏，再决定要不要报名"
+        description="通过分类、搜索和筛选，把原本分散的招新信息收拢到同一个列表里，帮助新生更快缩小选择范围。"
       />
 
       <section className="container-shell space-y-6">
         <Card className="rounded-[32px] p-5">
           <div className="grid gap-4 lg:grid-cols-[1.4fr,1fr,1fr,1fr]">
-            <Input placeholder="搜索社团名、标签或活动形式" value={search} onChange={(e) => setSearch(e.target.value)} />
-            {[{ label: "分类", data: categories, value: category, setValue: setCategory },
+            <Input placeholder="搜索社团名称、标签或活动形式" value={search} onChange={(e) => setSearch(e.target.value)} />
+            {[
+              { label: "分类", data: categories, value: category, setValue: setCategory },
               { label: "加入门槛", data: interviewFilters, value: interview, setValue: setInterview },
-              { label: "时间投入", data: timeFilters, value: time, setValue: setTime }].map((group) => (
+              { label: "时间投入", data: timeFilters, value: time, setValue: setTime }
+            ].map((group) => (
               <div key={group.label}>
                 <div className="mb-2 text-sm text-muted-foreground">{group.label}</div>
                 <div className="flex flex-wrap gap-2">
@@ -92,7 +91,7 @@ export default function ClubsPage() {
           <Card className="rounded-[32px] p-8 text-center">
             <h2 className="text-xl font-semibold">没有找到完全匹配的社团</h2>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
-              可以放宽筛选条件，或者先去做问卷测评，让系统帮你从目标与时间投入角度重新推荐。
+              可以适当放宽筛选条件，或者先去做问卷测评，让系统从兴趣、目标和时间投入角度重新推荐。
             </p>
           </Card>
         )}

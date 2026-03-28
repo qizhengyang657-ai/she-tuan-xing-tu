@@ -41,17 +41,19 @@ export function generateRecommendations(answers: QuestionnaireAnswers): Recommen
       const rawScore = interestScore + goalScore + timeScore + interviewScore + majorScore + personalityScore;
       const score = Math.min(99, Math.round(rawScore));
 
+      const matchedInterest =
+        club.matchTraits.interests.find((item) => answers.interests.includes(item)) ?? club.matchTraits.interests[0];
+      const matchedGoal = club.matchTraits.goals.find((item) => answers.goals.includes(item)) ?? club.matchTraits.goals[0];
+
       const reasons = [
-        `${club.name} 与你的兴趣方向有 ${answers.interests.filter((item) =>
-          club.matchTraits.interests.includes(item)
-        ).length} 项直接重合，尤其贴近 ${club.matchTraits.interests.find((item) => answers.interests.includes(item)) ?? club.matchTraits.interests[0]}。`,
-        `它更适合希望获得 ${club.matchTraits.goals.find((item) => answers.goals.includes(item)) ?? club.matchTraits.goals[0]} 的新生，与你的目标一致。`,
+        `${club.name} 和你的兴趣方向有明显重合，尤其贴近你关注的「${matchedInterest}」。`,
+        `它更适合希望获得「${matchedGoal}」的新生，这一点和你的目标比较一致。`,
         club.matchTraits.time.includes(answers.weeklyTime)
-          ? `你的时间投入偏好与社团节奏匹配，当前为 ${club.weeklyCommitment} 强度。`
-          : `虽然该社团时间节奏为 ${club.weeklyCommitment}，但如果你愿意提高投入，成长回报会更明显。`,
+          ? `你当前的时间投入偏好与社团节奏匹配，${club.weeklyCommitment} 的参与强度比较顺手。`
+          : `虽然社团推荐投入为 ${club.weeklyCommitment}，但如果你愿意多投入一些，也能获得更明显的成长回报。`,
         club.requiresInterview
-          ? `该社团的加入门槛为“${club.interviewNote}”，与你的加入预期基本兼容。`
-          : "该社团加入流程相对轻量，适合希望先低门槛体验再决定深度参与的新生。"
+          ? `加入方式是「${club.interviewNote}」，和你对加入门槛的接受度基本兼容。`
+          : "这个社团加入流程比较轻量，适合希望先低门槛体验、再决定是否深入参与的新生。"
       ];
 
       return {
@@ -74,8 +76,8 @@ export function generateRecommendations(answers: QuestionnaireAnswers): Recommen
 
 export function summarizeProfile(answers: QuestionnaireAnswers) {
   return {
-    headline: `你偏向 ${answers.interests.slice(0, 2).join(" / ")} 型社团，重视 ${answers.goals.slice(0, 2).join("、")}。`,
-    detail: `从画像看，你更适合 ${answers.weeklyTime} 左右投入、${answers.interviewPreference} 的成长型组织。`
+    headline: `你更偏向 ${answers.interests.slice(0, 2).join(" / ")} 方向，重视 ${answers.goals.slice(0, 2).join("、")}。`,
+    detail: `从问卷画像看，你更适合 ${answers.weeklyTime} 左右投入、且对「${answers.interviewPreference}」接受度较高的成长型社团。`
   };
 }
 
@@ -93,10 +95,10 @@ export function getActivityHints(answers: QuestionnaireAnswers) {
 }
 
 export const recommendationLogicSummary = [
-  { label: "兴趣方向", weight: "28%", desc: "优先识别你最想长期投入的主题领域，避免只看名字盲选。" },
-  { label: "想获得什么", weight: "22%", desc: "判断你更看重成长、社交、作品还是比赛回报。" },
-  { label: "时间投入", weight: "16%", desc: "确保推荐结果与你能持续参与的节奏相匹配。" },
-  { label: "加入门槛偏好", weight: "12%", desc: "匹配你对面试/培训的接受度，减少报名落差。" },
-  { label: "专业背景", weight: "8%", desc: "用于识别专业相关社团的上手成本与增益。" },
-  { label: "性格偏好", weight: "14%", desc: "让推荐理由更可解释，告诉你为什么“适合你”。" }
+  { label: "兴趣方向", weight: "28%", desc: "优先识别你真正想长期投入的主题领域，减少盲选。" },
+  { label: "想获得什么", weight: "22%", desc: "判断你更看重成长、社交、作品还是竞赛回报。" },
+  { label: "时间投入", weight: "16%", desc: "确保推荐结果与你能持续参与的节奏更匹配。" },
+  { label: "加入门槛偏好", weight: "12%", desc: "匹配你对面试和培训的接受度，减少报名落差。" },
+  { label: "专业背景", weight: "8%", desc: "帮助识别专业相关社团的上手成本与潜在增益。" },
+  { label: "性格偏好", weight: "14%", desc: "让推荐理由更可解释，帮助用户建立信任感。" }
 ];

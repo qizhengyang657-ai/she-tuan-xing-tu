@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { SendHorizontal } from "lucide-react";
+import { Flame, SendHorizontal } from "lucide-react";
 
 import { PageHero } from "@/components/page-hero";
 import { Badge } from "@/components/ui/badge";
@@ -18,13 +18,13 @@ const categoryOptions = ["全部", "综合", "学术", "科技", "文体", "志�
 export default function CommunityPage() {
   const [sort, setSort] = useState<(typeof sortOptions)[number]>("热门");
   const [category, setCategory] = useState<(typeof categoryOptions)[number]>("全部");
-  const [draftTitle, setDraftTitle] = useState("我也想问：新生第一学期参加几个社团更合适？");
-  const [draftContent, setDraftContent] = useState("更担心时间分配和面试撞期，想听听大家的经验。");
+  const [draftTitle, setDraftTitle] = useState("新生第一学期一般参加几个社团比较合适？");
+  const [draftContent, setDraftContent] = useState("更担心时间分配和面试撞期，想听听大家是怎么安排的。");
 
   useEffect(() => {
     const draft = getStorageItem(storageKeys.communityDrafts, {
-      title: "我也想问：新生第一学期参加几个社团更合适？",
-      content: "更担心时间分配和面试撞期，想听听大家的经验。"
+      title: "新生第一学期一般参加几个社团比较合适？",
+      content: "更担心时间分配和面试撞期，想听听大家是怎么安排的。"
     });
     setDraftTitle(draft.title);
     setDraftContent(draft.content);
@@ -43,8 +43,8 @@ export default function CommunityPage() {
     <div className="pb-16">
       <PageHero
         badge="留言互助问答"
-        title="把咨询从“找不到人问”变成“任何阶段都能被及时回应”"
-        description="问答页不是附属模块，而是降低咨询门槛、承接犹豫用户的重要场景。它对新生端转化和社团端答疑效率都有直接帮助。"
+        title="有疑问先来这里问，不用一个人到处找答案"
+        description="新生、学长学姐和社团负责人都可以在这里交流经验。热门问题会持续沉淀，降低咨询门槛。"
       />
 
       <section className="container-shell grid gap-6 xl:grid-cols-[1fr,360px]">
@@ -56,27 +56,25 @@ export default function CommunityPage() {
               </Button>
             ))}
             {categoryOptions.map((item) => (
-              <Button
-                key={item}
-                size="sm"
-                variant={category === item ? "secondary" : "ghost"}
-                onClick={() => setCategory(item)}
-              >
+              <Button key={item} size="sm" variant={category === item ? "secondary" : "ghost"} onClick={() => setCategory(item)}>
                 {item}
               </Button>
             ))}
           </div>
 
           {posts.map((post) => (
-            <Card key={post.id} className="rounded-[32px] p-6">
+            <Card key={post.id} className="rounded-[32px] border-white/80 bg-white/85 p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge>{post.clubCategory}</Badge>
                 <Badge className="bg-secondary text-secondary-foreground">{post.role}</Badge>
+                <div className="flex items-center gap-1 text-sm text-primary">
+                  <Flame className="h-4 w-4" />
+                  {post.likes}
+                </div>
                 <div className="text-sm text-muted-foreground">{post.createdAt}</div>
               </div>
               <h2 className="mt-3 text-xl font-semibold">{post.title}</h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{post.content}</p>
-              <div className="mt-3 text-sm text-primary">#{post.likes} 人觉得有帮助</div>
               <div className="mt-5 space-y-3">
                 {post.replies.map((reply, index) => (
                   <div key={`${reply.author}-${index}`} className="rounded-3xl bg-muted/70 p-4">
@@ -91,16 +89,16 @@ export default function CommunityPage() {
           ))}
         </div>
 
-        <Card className="rounded-[32px] p-6 xl:sticky xl:top-24 xl:self-start">
+        <Card className="rounded-[32px] border-white/80 bg-white/85 p-6 xl:sticky xl:top-24 xl:self-start">
           <h2 className="text-xl font-semibold">我也想问</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            不接真实后端，但保留完整交互，方便面试时演示“内容供给 + 低门槛咨询入口”的产品思路。
+            草稿会自动保留。你可以先把问题记下来，确认后再发布，适合面试现场演示完整互动感。
           </p>
           <div className="mt-5 space-y-4">
             <Input value={draftTitle} onChange={(e) => setDraftTitle(e.target.value)} />
             <Textarea value={draftContent} onChange={(e) => setDraftContent(e.target.value)} />
             <Button className="w-full">
-              发布提问（模拟）
+              发布提问
               <SendHorizontal className="ml-2 h-4 w-4" />
             </Button>
           </div>
